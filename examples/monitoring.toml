@@ -1,0 +1,8 @@
+serviceName = "metrics-api"
+bindAddress = "0.0.0.0"
+bindPort = 8.080E+3
+readTimeout = 2.5E+0
+retryCount = 3E+0
+logSinks = ["stdout", "file"]
+failoverSinks = [["stdout", "file"], ["syslog"]]
+serviceAlias = "metrics-api"

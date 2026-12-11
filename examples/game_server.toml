@@ -1,0 +1,7 @@
+projectName = "orbit-arena"
+tickRate = 6.0E+1
+gravity = 9.81E+0
+playerLimit = 1.6E+1
+mapNames = ["Foundry", "Delta"]
+mapRotation = [["Foundry", "Delta"], ["Training"]]
+physicsPreset = [9.81E+0, 1.5E+0, 2.0E+0]
