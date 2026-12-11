@@ -60,5 +60,5 @@ def main() -> int:
     except OSError as error:
         print(f"Ошибка работы с файлом: {error}", file=sys.stderr)
         return 3
-    print(f"TOML сохранён: {output_path}")
+    print(f"TOML сохранён: {output_path}", file=sys.stderr)
     return 0

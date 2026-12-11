@@ -42,6 +42,8 @@ class CliTests(unittest.TestCase):
                 "global port = 8.0e3;", output
             )
             self.assertEqual(process.returncode, 0, process.stderr)
+            self.assertEqual(process.stdout, "")
+            self.assertIn("TOML сохранён", process.stderr)
             self.assertIn("port = 8.0E+3", output.read_text("utf-8"))
 
     def test_reports_syntax_error(self) -> None:
