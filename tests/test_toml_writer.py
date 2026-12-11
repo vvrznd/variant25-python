@@ -20,6 +20,13 @@ class TomlWriterTests(unittest.TestCase):
         self.assertEqual(parsed["count"], 1200.0)
         self.assertIn("E", output)
 
+    def test_normalize_leading_zeros(self) -> None:
+        """Normalize source numbers into valid TOML scientific notation."""
+        value = Number(Decimal("001.20E+03"))
+        output = dumps([ResolvedDeclaration("amount", value)])
+        self.assertIn("1.20E+3", output)
+        self.assertEqual(tomllib.loads(output)["amount"], 1200.0)
+
     def test_string_escaping(self) -> None:
         """Escape quotes and control characters safely."""
         value = 'quote: " and newline:\nnext'

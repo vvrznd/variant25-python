@@ -12,6 +12,8 @@ from .errors import ConfigSyntaxError
 
 
 GRAMMAR_PATH = Path(__file__).with_name("grammar.lark")
+NEXT_CHARACTER_OFFSET = 1
+ESCAPE_SEQUENCE_LENGTH = 2
 
 
 @lru_cache(maxsize=1)
@@ -79,10 +81,10 @@ def _decode_string(value: str) -> str:
     index = 0
     while index < len(value):
         char = value[index]
-        if char == "\\" and index + 1 < len(value):
+        if char == "\\" and index + NEXT_CHARACTER_OFFSET < len(value):
             next_char = value[index + 1]
             result.append(escapes.get(next_char, "\\" + next_char))
-            index += 2
+            index += ESCAPE_SEQUENCE_LENGTH
             continue
         result.append(char)
         index += 1
