@@ -1,0 +1,23 @@
+start: global_decl*
+
+global_decl: "global" NAME "=" value ";"
+
+?value: NUMBER       -> number
+      | STRING       -> string
+      | array
+      | reference
+
+array: "<<" value ("," value)* ">>"
+reference: "." "[" NAME "]" "."
+
+NAME: /[a-zA-Z][a-zA-Z0-9]*/
+NUMBER: /[+-]?\d+\.?\d*[eE][+-]?\d+/
+STRING: /q\((?:\\.|[^\\)])*\)/
+
+LINE_COMMENT: /"[^\r\n]*/
+BLOCK_COMMENT: /\|#(?s:.*?)#\|/
+
+%import common.WS
+%ignore WS
+%ignore LINE_COMMENT
+%ignore BLOCK_COMMENT
